@@ -55,6 +55,12 @@ export const DEFAULT_SETTINGS: Settings = {
     "مبيعات", "محاسب", "سائق", "طباخ", "ممرض", "تسويق", "مندوب",
   ],
   primaryCities: ["jeddah", "jiddah", "makkah", "mecca", "mekkah", "جدة", "مكة"],
+  secondaryCities: [
+    "riyadh", "dammam", "khobar", "dhahran", "jubail", "yanbu", "taif", "abha",
+    "tabuk", "madina", "madinah", "medina", "neom", "qassim", "buraidah",
+    "hail", "najran", "jazan", "khamis", "al ahsa", "hofuf",
+    "الرياض", "الدمام", "الخبر", "المدينة", "الطائف",
+  ],
   allowedCountries: ["saudi arabia", "ksa", "السعودية"],
 };
 

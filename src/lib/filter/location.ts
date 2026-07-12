@@ -34,12 +34,16 @@ export function classifyLocation(job: Job, settings: Settings): LocationResult {
     const inAllowedCountry =
       country !== "" && settings.allowedCountries.some((c) => country.includes(norm(c)));
 
-    if (inAllowedCountry && !secondary) {
+    // Some boards give a city and no country at all. Recognising the city itself
+    // is what stops a Riyadh job with country: null being thrown away as if it
+    // were abroad.
+    const isKnownLocalCity =
+      city !== "" && settings.secondaryCities.some((c) => city.includes(norm(c)));
+
+    if ((inAllowedCountry || isKnownLocalCity) && !secondary) {
       secondary = { verdict: "secondary", note: place.city || place.country };
     }
   }
 
-  if (secondary) return secondary;
-
-  return { verdict: "drop" };
+  return secondary ?? { verdict: "drop" };
 }

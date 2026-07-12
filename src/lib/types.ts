@@ -27,6 +27,7 @@ export type AdapterKind =
   | "workable-board"
   | "workable-search"
   | "spiders"
+  | "elevatus"
   | "generic";
 
 export type Source = {
@@ -78,6 +79,13 @@ export type CheckResult = {
 export type Settings = {
   techInclude: string[];
   techExclude: string[];
+  /** Where you actually want to work. These are announced normally. */
   primaryCities: string[];
+  /**
+   * Other cities in the allowed country. Announced but flagged.
+   * Needed because some boards give a city and no country at all — a Riyadh job
+   * with country: null would otherwise be dropped as if it were abroad.
+   */
+  secondaryCities: string[];
   allowedCountries: string[];
 };

@@ -32,6 +32,7 @@ reader is detected automatically:
 | Any page embedding a Workable widget (e.g. Salla) | The embed id is found in the page, then the same board API |
 | `jobs.workable.com/search?…` | Workable's search API, paginated with `pageToken` |
 | `spiders.works/portal` | Its `/api/portal` JSON |
+| Elevatus portals (e.g. `careers.fakeeh.care`) | Company uuid is read from the page, then Elevatus's core API |
 | Anything else | RSS/JSON if present, otherwise read as HTML by the LLM |
 
 **A note on Wuzzuf and Bayt:** don't add them. Both sit behind a Cloudflare managed challenge
