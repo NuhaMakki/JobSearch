@@ -4,6 +4,7 @@ import { fetchWorkableBoard } from "./workableBoard";
 import { fetchWorkableSearch } from "./workableSearch";
 import { fetchSpiders } from "./spiders";
 import { fetchElevatus, companyUuidFrom, looksLikeElevatus } from "./elevatus";
+import { fetchOracle, isOracleCareers } from "./oracle";
 import { fetchGeneric } from "./generic";
 
 export const ADAPTER_LABELS: Record<AdapterKind, string> = {
@@ -11,6 +12,7 @@ export const ADAPTER_LABELS: Record<AdapterKind, string> = {
   "workable-search": "Workable search",
   spiders: "Spiders portal",
   elevatus: "Elevatus portal",
+  oracle: "Oracle Recruiting",
   generic: "Generic reader",
 };
 
@@ -48,6 +50,13 @@ export async function readSource(source: Source): Promise<{ adapter: AdapterKind
 
   if (host === "spiders.works") {
     return { adapter: "spiders", jobs: await fetchSpiders(source.id) };
+  }
+
+  // Oracle Recruiting Cloud career sites. The site code lives in the URL, so this
+  // needs no page download. Oracle never names the employer in its payload, so the
+  // source's own name is used as the company.
+  if (isOracleCareers(url)) {
+    return { adapter: "oracle", jobs: await fetchOracle(source.id, source.url, source.name) };
   }
 
   // --- Otherwise, read the page once and work out what powers it ---
@@ -94,6 +103,8 @@ async function run(kind: AdapterKind, source: Source, url: URL, host: string): P
       if (!uuid) throw new UnsupportedError("Could not find an Elevatus company id on this page");
       return fetchElevatus(source.id, source.url, uuid);
     }
+    case "oracle":
+      return fetchOracle(source.id, source.url, source.name);
     case "generic":
       return fetchGeneric(source.id, source.url);
   }

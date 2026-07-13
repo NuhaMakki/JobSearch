@@ -27,10 +27,13 @@ export const DEFAULT_SETTINGS: Settings = {
     "analytics", "business intelligence", "machine learning", "ml engineer",
     "mlops", "ai engineer", "deep learning", "nlp", "computer vision",
     "generative ai", "gen ai", "data platform",
-    // Infra / DevOps / Security
+    // Infra / DevOps / Security / IT
     "devops", "sre", "site reliability", "platform engineer", "cloud engineer",
     "kubernetes", "infrastructure engineer", "cybersecurity", "cyber security",
     "security engineer", "information security", "database administrator", "dba",
+    "network engineer", "system engineer", "systems engineer", "sysadmin",
+    "system administrator", "systems administrator", "it specialist", "it support",
+    "it manager", "it infrastructure", "helpdesk", "help desk",
     // QA (software, not construction QA/QC)
     "qa engineer", "sdet", "test automation", "software tester",
     // Arabic

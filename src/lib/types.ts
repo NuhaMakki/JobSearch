@@ -28,6 +28,7 @@ export type AdapterKind =
   | "workable-search"
   | "spiders"
   | "elevatus"
+  | "oracle"
   | "generic";
 
 export type Source = {
